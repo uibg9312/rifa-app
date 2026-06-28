@@ -1,0 +1,384 @@
+openapi: '3.1.0'
+info:
+  title: RifaOnline API
+  version: '1.0.0'
+  description: API para el sistema de rifa digital multiplataforma
+  contact:
+    name: RifaOnline Admin
+    email: admin@rifaonline.com
+
+servers:
+  - url: https://rifaonline.vercel.app/api
+    description: Production (Vercel)
+  - url: http://localhost:3000/api
+    description: Development
+
+paths:
+  /raffle/tickets:
+    get:
+      summary: Obtener todos los tickets
+      description: Retorna los 100 tickets con su estado actual. Endpoint público.
+      operationId: getTickets
+      tags:
+        - Tickets
+      responses:
+        '200':
+          description: Lista de tickets
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tickets:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TicketPublic'
+                  stats:
+                    $ref: '#/components/schemas/TicketStats'
+
+  /raffle/reserve:
+    post:
+      summary: Reservar un número
+      description: >
+        Reserva atómicamente un número. Usa RPC PostgreSQL para prevenir race conditions.
+        La reserva expira en 15 minutos si no se completa el pago.
+      operationId: reserveNumber
+      tags:
+        - Tickets
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReserveRequest'
+      responses:
+        '200':
+          description: Número reservado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReserveResponse'
+        '409':
+          description: Número ya no está disponible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '400':
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /raffle/config:
+    get:
+      summary: Obtener configuración de la rifa
+      description: Retorna título, precio, fecha de sorteo, información del premio.
+      operationId: getRaffleConfig
+      tags:
+        - Config
+      responses:
+        '200':
+          description: Configuración de la rifa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RaffleConfig'
+
+  /raffle/draw:
+    get:
+      summary: Obtener resultado del sorteo
+      description: Retorna el sorteo más reciente con resultado del SuperEnalotto y ganador.
+      operationId: getDrawResult
+      tags:
+        - Draw
+      responses:
+        '200':
+          description: Resultado del sorteo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DrawResult'
+        '404':
+          description: Aún no se ha realizado el sorteo
+
+  /raffle/draw/calculate:
+    post:
+      summary: Calcular ganador (Admin)
+      description: >
+        Recibe los números del SuperEnalotto y calcula el ganador.
+        Requiere autenticación admin.
+      operationId: calculateWinner
+      tags:
+        - Draw
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DrawInput'
+      responses:
+        '200':
+          description: Ganador calculado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DrawResult'
+        '401':
+          description: No autorizado
+        '403':
+          description: No es admin
+
+  /checkout/stripe:
+    post:
+      summary: Crear sesión de Stripe Checkout
+      description: Crea una sesión de pago en Stripe y retorna la URL de redirección.
+      operationId: createStripeSession
+      tags:
+        - Payments
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+      responses:
+        '200':
+          description: URL de Stripe Checkout
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  url:
+                    type: string
+                    format: uri
+        '409':
+          description: Número no reservado para este usuario
+
+  /checkout/paypal/create-order:
+    post:
+      summary: Crear orden de PayPal
+      description: Crea una orden en PayPal y retorna el orderID.
+      operationId: createPayPalOrder
+      tags:
+        - Payments
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+      responses:
+        '200':
+          description: ID de la orden PayPal
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  orderID:
+                    type: string
+
+  /checkout/paypal/capture-order:
+    post:
+      summary: Capturar orden de PayPal
+      description: Captura una orden aprobada y confirma el pago.
+      operationId: capturePayPalOrder
+      tags:
+        - Payments
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - orderID
+              properties:
+                orderID:
+                  type: string
+      responses:
+        '200':
+          description: Pago capturado y confirmado
+
+  /webhooks/stripe:
+    post:
+      summary: Webhook de Stripe
+      description: >
+        Endpoint para recibir eventos de Stripe (checkout.session.completed).
+        Verifica firma con STRIPE_WEBHOOK_SECRET.
+      operationId: stripeWebhook
+      tags:
+        - Webhooks
+      responses:
+        '200':
+          description: Evento procesado
+        '400':
+          description: Firma inválida
+
+  /webhooks/paypal:
+    post:
+      summary: Webhook de PayPal
+      description: Endpoint para recibir eventos de PayPal.
+      operationId: paypalWebhook
+      tags:
+        - Webhooks
+      responses:
+        '200':
+          description: Evento procesado
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Supabase Auth JWT
+
+  schemas:
+    TicketPublic:
+      type: object
+      properties:
+        number:
+          type: integer
+          minimum: 1
+          maximum: 100
+        status:
+          type: string
+          enum: [available, reserved, sold, winner]
+        buyer_name:
+          type: string
+          nullable: true
+          description: Solo visible si status es 'sold' (nombre parcial por privacidad)
+
+    TicketStats:
+      type: object
+      properties:
+        available:
+          type: integer
+        reserved:
+          type: integer
+        sold:
+          type: integer
+        total:
+          type: integer
+
+    ReserveRequest:
+      type: object
+      required:
+        - number
+        - buyer_name
+        - buyer_email
+      properties:
+        number:
+          type: integer
+          minimum: 1
+          maximum: 100
+        buyer_name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        buyer_email:
+          type: string
+          format: email
+
+    ReserveResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        ticket_number:
+          type: integer
+        expires_at:
+          type: string
+          format: date-time
+          description: Momento de expiración de la reserva
+
+    CheckoutRequest:
+      type: object
+      required:
+        - number
+      properties:
+        number:
+          type: integer
+          minimum: 1
+          maximum: 100
+        locale:
+          type: string
+          enum: [es, it, en]
+          default: es
+
+    DrawInput:
+      type: object
+      required:
+        - draw_date
+        - numbers
+      properties:
+        draw_date:
+          type: string
+          format: date
+        numbers:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+            maximum: 90
+          minItems: 6
+          maxItems: 6
+        jolly:
+          type: integer
+          minimum: 1
+          maximum: 90
+
+    DrawResult:
+      type: object
+      properties:
+        draw_date:
+          type: string
+          format: date
+        superenalotto_numbers:
+          type: array
+          items:
+            type: integer
+        winning_ticket_number:
+          type: integer
+        calculation_method:
+          type: string
+        verification_url:
+          type: string
+          format: uri
+        status:
+          type: string
+          enum: [pending, drawn, winner_announced, completed]
+
+    RaffleConfig:
+      type: object
+      properties:
+        title:
+          type: string
+        price_per_ticket:
+          type: number
+        total_numbers:
+          type: integer
+        draw_date:
+          type: string
+          format: date
+          nullable: true
+        prize_description:
+          type: string
+        organizer_name:
+          type: string
+        is_active:
+          type: boolean
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        code:
+          type: string

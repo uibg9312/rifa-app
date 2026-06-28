@@ -1,0 +1,106 @@
+/* NumberGrid — Organism Styles */
+
+.number-grid-section {
+  padding-inline: var(--space-4);
+}
+
+.number-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: var(--space-2);
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+@media (min-width: 480px) {
+  .number-grid {
+    grid-template-columns: repeat(8, 1fr);
+    gap: var(--space-3);
+  }
+}
+
+@media (min-width: 768px) {
+  .number-grid {
+    grid-template-columns: repeat(10, 1fr);
+    max-width: 680px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .number-grid {
+    max-width: 720px;
+    gap: var(--space-3);
+  }
+}
+
+/* ── Legend ────── */
+
+.number-grid__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.number-grid__legend-title {
+  font-family: var(--font-display);
+  font-weight: var(--font-semibold);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.number-grid__legend-items {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.legend-dot--available {
+  background-color: var(--color-available);
+}
+
+.legend-dot--reserved {
+  background-color: var(--color-reserved);
+}
+
+.legend-dot--sold {
+  background-color: var(--color-sold-muted);
+}
+
+/* ── Counter ────── */
+
+.number-grid__counter {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--color-accent);
+  margin-bottom: var(--space-2);
+}
+
+/* ── Instruction ────── */
+
+.number-grid__instruction {
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-8);
+}

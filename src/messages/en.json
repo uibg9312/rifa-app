@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "title": "RifaOnline — Pick your lucky number",
+    "description": "100 numbers, 1 big prize. Transparent draw linked to Italy's SuperEnalotto. Buy your number from €25."
+  },
+  "header": {
+    "home": "Home",
+    "rules": "Rules",
+    "buy": "Buy"
+  },
+  "hero": {
+    "title": "Pick your lucky number",
+    "subtitle": "100 numbers, 1 big prize. Transparent draw linked to Italy's SuperEnalotto.",
+    "cta": "View available numbers",
+    "subtext": "From €25 · Publicly verifiable result · Secure payment"
+  },
+  "grid": {
+    "available": "Available",
+    "reserved": "Reserved",
+    "sold": "Sold",
+    "winner": "WINNER!",
+    "instruction": "Select a green number to purchase it",
+    "counter": "{count} of 100 numbers available",
+    "legend": "Legend"
+  },
+  "howItWorks": {
+    "title": "How does it work?",
+    "step1Title": "Pick your number",
+    "step1Desc": "Select one of the 100 available numbers on the grid",
+    "step2Title": "Pay securely",
+    "step2Desc": "With credit card (Stripe) or PayPal",
+    "step3Title": "Wait for the draw",
+    "step3Desc": "Linked to Italy's SuperEnalotto — publicly verifiable result"
+  },
+  "prize": {
+    "title": "The Prize",
+    "drawDate": "Draw date",
+    "tbd": "To be defined"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "back": "Back",
+    "yourDetails": "Your details",
+    "fullName": "Full name",
+    "email": "Email",
+    "emailHint": "This email will receive purchase confirmation and winner notification",
+    "choosePayment": "Choose how to pay",
+    "card": "Card",
+    "buyNumber": "Buy number #{number} for €25",
+    "consent": "I accept the raffle rules and privacy policy",
+    "secure": "100% secure payment. We never store card data.",
+    "processing": "Processing..."
+  },
+  "success": {
+    "title": "Number #{number} secured!",
+    "subtitle": "Check your email for confirmation.",
+    "backToGrid": "View all numbers"
+  },
+  "cancel": {
+    "title": "Payment cancelled",
+    "subtitle": "Your number was not purchased. You can try again.",
+    "retry": "Try again"
+  },
+  "error": {
+    "numberTaken": "Oops! Someone purchased number #{number} just before you. Choose another number.",
+    "generic": "An error occurred. Please try again.",
+    "invalidData": "The provided data is invalid."
+  },
+  "rules": {
+    "title": "How does the draw work?",
+    "intro": "Our system guarantees a 100% transparent and verifiable draw. We don't rely on hidden algorithms or proprietary random generators. The result is determined from Italy's National Lottery (SuperEnalotto), an official, public, and televised draw.",
+    "step1": "100 numbers from 1 to 100 are sold, each for €25",
+    "step2": "A draw date is set to coincide with a SuperEnalotto extraction",
+    "step3": "SuperEnalotto draws 6 numbers + 1 Jolly, televised live and officially published on sisal.it",
+    "step4": "We take the first extracted number and apply the formula:",
+    "formula": "Winning Number = (First Number % 100) + 1",
+    "example1": "Example: If the first number is 73 → Winner = (73 % 100) + 1 = 74",
+    "example2": "Example: If the first number is 150 → Winner = (150 % 100) + 1 = 51",
+    "fallback": "If the resulting number wasn't purchased, we use the next number from the extraction",
+    "verification": "The result is publicly displayed on the platform along with the official SuperEnalotto link",
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "Can the organizer manipulate the result?",
+      "a1": "No. The result depends exclusively on SuperEnalotto, an Italian government lottery supervised by the ADM (Agenzia delle Dogane e dei Monopoli).",
+      "q2": "Where can I verify the result?",
+      "a2": "On the official website: sisal.it/superenalotto or on the 'My Lotteries' app.",
+      "q3": "What if the winning number wasn't purchased?",
+      "a3": "The next number from the extraction is used, applying the same formula until a sold number is found."
+    }
+  },
+  "footer": {
+    "disclaimer": "This site is a technology platform for raffle management. It is the organizer's responsibility to comply with applicable gambling laws in their jurisdiction. Payments are securely processed by Stripe and PayPal; we never store card data.",
+    "rules": "Rules",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "admin": {
+    "title": "Admin Panel",
+    "dashboard": "Dashboard",
+    "sold": "Sold",
+    "available": "Available",
+    "revenue": "Revenue",
+    "draw": "Draw",
+    "drawDate": "Draw date",
+    "seNumbers": "SuperEnalotto numbers",
+    "jolly": "Jolly",
+    "calculateWinner": "Calculate winner",
+    "tickets": "Tickets",
+    "export": "Export CSV",
+    "login": "Log in",
+    "logout": "Log out"
+  }
+}

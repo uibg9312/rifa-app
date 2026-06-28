@@ -1,0 +1,149 @@
+# ============================================================
+# Pipeline CI/CD — RifaOnline
+# Generado por Constructor | 2026-04-21
+# Plataforma: GitHub Actions + Vercel
+# ============================================================
+
+name: CI/CD Pipeline - RifaOnline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  NODE_VERSION: '20'
+  NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+
+jobs:
+  # ── STAGE 1: Lint & Type Check ──────────────────────────────
+  lint:
+    name: 🔍 Lint & Type Safety
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit  # Type checking sin compilar
+
+  # ── STAGE 2: Security Audit (SAST) ─────────────────────────
+  security:
+    name: 🔒 Security Audit (SAST)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      - run: npm ci
+      
+      # Audit de dependencias (vulnerabilidades conocidas)
+      - name: npm audit
+        run: npm audit --audit-level=high
+        continue-on-error: true  # No bloquear por vulnerabilidades low/moderate
+      
+      # ESLint security plugin
+      - name: ESLint Security Rules
+        run: npx eslint . --rule '{"no-eval": "error", "no-implied-eval": "error"}' --quiet
+
+  # ── STAGE 3: Unit & Integration Tests ──────────────────────
+  test:
+    name: 🧪 Unit & Integration Tests
+    runs-on: ubuntu-latest
+    needs: [lint]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      - run: npm ci
+      
+      # Unit + Integration tests con coverage
+      - name: Run Tests
+        run: npm run test -- --coverage --reporter=verbose
+      
+      # Upload coverage report
+      - name: Upload Coverage
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-report
+          path: coverage/
+
+  # ── STAGE 4: Build Verification ────────────────────────────
+  build:
+    name: 🏗️ Build Verification
+    runs-on: ubuntu-latest
+    needs: [test, security]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      - run: npm ci
+      
+      # Verificar que el build de producción no falla
+      - name: Build Next.js
+        run: npm run build
+        env:
+          NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_PAYPAL_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_PAYPAL_CLIENT_ID }}
+
+  # ── STAGE 5: E2E Tests ─────────────────────────────────────
+  e2e:
+    name: 🎭 E2E Tests (Playwright)
+    runs-on: ubuntu-latest
+    needs: [build]
+    if: github.event_name == 'pull_request'  # Solo en PRs, no en push a main
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      - run: npm ci
+      
+      # Instalar browsers de Playwright
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps chromium
+      
+      # Build + Start + Test
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_PAYPAL_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_PAYPAL_CLIENT_ID }}
+      
+      - name: Run E2E Tests
+        run: npm run test:e2e
+        env:
+          CI: true
+      
+      # Upload test artifacts (screenshots, videos)
+      - name: Upload E2E Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+
+  # ── STAGE 6: Deploy (Vercel) ───────────────────────────────
+  # NOTA: Vercel auto-deploys desde GitHub.
+  # Este job solo verifica que todos los checks pasaron.
+  deploy-gate:
+    name: ✅ Deploy Gate
+    runs-on: ubuntu-latest
+    needs: [build, security]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - name: All checks passed
+        run: echo "✅ All CI checks passed. Vercel will auto-deploy from main."

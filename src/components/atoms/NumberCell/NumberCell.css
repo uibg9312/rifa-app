@@ -1,0 +1,52 @@
+/* NumberCell — Atom Component Styles */
+/* Extends the Design System tokens from design-system.css */
+
+.number-cell {
+  position: relative;
+  overflow: hidden;
+}
+
+.number-cell__crown {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  font-size: 0.75rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 4px var(--color-accent-glow));
+}
+
+/* ── Entry animation (GSAP applies this) ────── */
+.number-cell[data-animate="true"] {
+  opacity: 0;
+  transform: scale(0);
+}
+
+/* ── Ripple effect on click ────── */
+.number-cell--available::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--ripple-x, 50%) var(--ripple-y, 50%),
+    hsla(0, 0%, 100%, 0.3) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-smooth);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.number-cell--available:active::after {
+  opacity: 1;
+}
+
+/* ── Status flash on realtime change ────── */
+@keyframes status-flash {
+  0% { filter: brightness(1.6); }
+  100% { filter: brightness(1); }
+}
+
+.number-cell--flash {
+  animation: status-flash 0.4s var(--ease-smooth);
+}

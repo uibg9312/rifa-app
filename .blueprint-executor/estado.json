@@ -1,0 +1,25 @@
+{
+  "project": "RifaOnline",
+  "executor": "hacedor",
+  "startedAt": "2026-04-21T01:51:00+02:00",
+  "currentPhase": 1,
+  "phases": {
+    "0": { "status": "completed", "label": "Verificación Pre-Ejecución" },
+    "1": { "status": "in-progress", "label": "Inicialización y Topología" },
+    "2": { "status": "pending", "label": "Dirección de Arte Sensorial" },
+    "3": { "status": "pending", "label": "Ingeniería Frontend UI/UX" },
+    "4": { "status": "pending", "label": "Ingeniería Backend y TDD" },
+    "5": { "status": "pending", "label": "Privacidad y GDPR" },
+    "6": { "status": "pending", "label": "QA y Auditoría" },
+    "7": { "status": "pending", "label": "DevOps y Despliegue" }
+  },
+  "verifiedVersions": {
+    "node": "22.16.0",
+    "npm": "9.9.4",
+    "next_latest": "16.2.4",
+    "next_target": "15.x",
+    "next-intl": "4.9.1",
+    "supabase-js": "2.104.0",
+    "gsap": "3.15.0"
+  }
+}

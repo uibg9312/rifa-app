@@ -1,0 +1,109 @@
+/* Header — Organism Styles */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  padding-block: var(--space-3);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* ── Logo ────── */
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-weight: var(--font-bold);
+  font-size: var(--text-lg);
+  text-decoration: none;
+  transition: opacity var(--duration-fast) var(--ease-smooth);
+}
+
+.header__logo:hover {
+  opacity: 0.85;
+  color: var(--color-text);
+}
+
+.header__logo-icon {
+  font-size: var(--text-2xl);
+}
+
+/* ── Navigation ────── */
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.header__link {
+  font-family: var(--font-display);
+  font-weight: var(--font-medium);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-smooth);
+  padding: var(--space-1) var(--space-2);
+}
+
+.header__link:hover {
+  color: var(--color-text);
+}
+
+.header__link--cta {
+  color: var(--color-accent);
+  font-weight: var(--font-semibold);
+}
+
+.header__link--cta:hover {
+  color: var(--color-accent-light);
+}
+
+/* ── Locale Switcher ────── */
+
+.header__locale {
+  display: flex;
+  gap: 2px;
+  background: hsla(225, 50%, 15%, 0.4);
+  border-radius: var(--radius-full);
+  padding: 2px;
+}
+
+.header__locale-btn {
+  padding: var(--space-1) var(--space-2);
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-weight: var(--font-semibold);
+  font-size: var(--text-xs);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-smooth);
+}
+
+.header__locale-btn:hover {
+  color: var(--color-text);
+}
+
+.header__locale-btn--active {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+/* ── Mobile responsive ────── */
+
+@media (max-width: 480px) {
+  .header__nav {
+    display: none; /* Simplified for mobile MVP */
+  }
+}

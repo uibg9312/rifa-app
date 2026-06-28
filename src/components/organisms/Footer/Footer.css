@@ -1,0 +1,46 @@
+/* Footer — Organism Styles */
+
+.footer {
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-8);
+  margin-top: var(--space-16);
+}
+
+.footer__inner {
+  text-align: center;
+}
+
+.footer__disclaimer {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  max-width: 600px;
+  margin-inline: auto;
+  margin-bottom: var(--space-4);
+  line-height: var(--leading-relaxed);
+}
+
+.footer__links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.footer__link {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.footer__link:hover {
+  color: var(--color-accent);
+}
+
+.footer__sep {
+  color: var(--color-text-muted);
+}
+
+.footer__copy {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}

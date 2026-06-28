@@ -1,0 +1,147 @@
+/* Rules Page Styles */
+
+.rules-page__title {
+  text-align: center;
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-8);
+  background: linear-gradient(135deg, var(--color-text), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.rules-page__content {
+  max-width: 700px;
+  margin-inline: auto;
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-10);
+}
+
+.rules-page__intro {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-8);
+}
+
+/* ── Steps ────── */
+
+.rules-page__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.rules-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.rules-step__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+  font-family: var(--font-display);
+  font-weight: var(--font-bold);
+  font-size: var(--text-sm);
+  flex-shrink: 0;
+}
+
+.rules-step p {
+  color: var(--color-text-secondary);
+  line-height: var(--leading-normal);
+  padding-top: 4px;
+}
+
+/* ── Formula ────── */
+
+.rules-page__formula {
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-md);
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.rules-page__formula code {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  color: var(--color-accent);
+  font-weight: var(--font-bold);
+}
+
+/* ── Examples ────── */
+
+.rules-page__examples {
+  margin-bottom: var(--space-6);
+}
+
+.rules-example {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  padding: var(--space-2) 0;
+}
+
+.rules-page__fallback,
+.rules-page__verification {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+  line-height: var(--leading-normal);
+}
+
+/* ── FAQ ────── */
+
+.rules-faq {
+  max-width: 700px;
+  margin-inline: auto;
+}
+
+.rules-faq__title {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+
+.rules-faq__item {
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+}
+
+.rules-faq__question {
+  font-family: var(--font-display);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rules-faq__question::after {
+  content: '+';
+  font-size: var(--text-xl);
+  color: var(--color-accent);
+  transition: transform var(--duration-fast) var(--ease-smooth);
+}
+
+.rules-faq__item[open] .rules-faq__question::after {
+  transform: rotate(45deg);
+}
+
+.rules-faq__answer {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-relaxed);
+}

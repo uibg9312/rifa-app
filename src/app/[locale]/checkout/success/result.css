@@ -1,0 +1,42 @@
+/* Result pages — success & cancel */
+
+.result-page {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--space-10);
+}
+
+.result-card {
+  max-width: 480px;
+  width: 100%;
+  padding: var(--space-10);
+  border-radius: var(--radius-xl);
+  text-align: center;
+}
+
+.result-card__icon {
+  font-size: 4rem;
+  margin-bottom: var(--space-4);
+}
+
+.result-card__title {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-3);
+}
+
+.result-card--success .result-card__title {
+  color: var(--color-available);
+}
+
+.result-card--cancel .result-card__title {
+  color: var(--color-text-secondary);
+}
+
+.result-card__subtitle {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-8);
+  line-height: var(--leading-normal);
+}

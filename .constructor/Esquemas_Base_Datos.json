@@ -1,0 +1,379 @@
+{
+  "database": "PostgreSQL (Supabase)",
+  "region": "eu-central-1",
+  "generated": "2026-04-21",
+  "schemas": {
+    "public": {
+      "tables": {
+        "tickets": {
+          "description": "Tabla principal — 100 números de la rifa con estado en tiempo real",
+          "columns": {
+            "id": {
+              "type": "UUID",
+              "default": "gen_random_uuid()",
+              "primary_key": true,
+              "description": "Identificador único del ticket"
+            },
+            "number": {
+              "type": "INTEGER",
+              "nullable": false,
+              "unique": true,
+              "check": "number >= 1 AND number <= 100",
+              "description": "Número de la rifa (1-100)"
+            },
+            "status": {
+              "type": "TEXT",
+              "nullable": false,
+              "default": "'available'",
+              "check": "status IN ('available', 'reserved', 'sold', 'winner')",
+              "description": "Estado del ticket"
+            },
+            "buyer_name": {
+              "type": "TEXT",
+              "nullable": true,
+              "description": "Nombre del comprador"
+            },
+            "buyer_email": {
+              "type": "TEXT",
+              "nullable": true,
+              "description": "Email del comprador (PII — encriptado)"
+            },
+            "reserved_by": {
+              "type": "UUID",
+              "nullable": true,
+              "references": "auth.users(id)",
+              "description": "ID del usuario que reservó (puede ser anónimo UUID)"
+            },
+            "reserved_at": {
+              "type": "TIMESTAMPTZ",
+              "nullable": true,
+              "description": "Momento de la reserva (para expiración automática)"
+            },
+            "payment_provider": {
+              "type": "TEXT",
+              "nullable": true,
+              "check": "payment_provider IN ('stripe', 'paypal')",
+              "description": "Proveedor de pago utilizado"
+            },
+            "payment_intent_id": {
+              "type": "TEXT",
+              "nullable": true,
+              "unique": true,
+              "description": "ID de la transacción en Stripe/PayPal (idempotencia)"
+            },
+            "paid_at": {
+              "type": "TIMESTAMPTZ",
+              "nullable": true,
+              "description": "Momento de confirmación del pago"
+            },
+            "amount_paid": {
+              "type": "NUMERIC(10,2)",
+              "nullable": true,
+              "description": "Monto pagado en EUR"
+            },
+            "currency": {
+              "type": "TEXT",
+              "default": "'EUR'",
+              "description": "Divisa del pago"
+            },
+            "version": {
+              "type": "INTEGER",
+              "default": 0,
+              "nullable": false,
+              "description": "Versión para optimistic locking"
+            },
+            "created_at": {
+              "type": "TIMESTAMPTZ",
+              "default": "NOW()",
+              "description": "Fecha de creación del registro"
+            },
+            "updated_at": {
+              "type": "TIMESTAMPTZ",
+              "default": "NOW()",
+              "description": "Última actualización"
+            }
+          },
+          "indexes": [
+            {
+              "name": "idx_tickets_number",
+              "columns": ["number"],
+              "unique": true
+            },
+            {
+              "name": "idx_tickets_status",
+              "columns": ["status"]
+            },
+            {
+              "name": "idx_tickets_reserved_at",
+              "columns": ["reserved_at"],
+              "where": "status = 'reserved'",
+              "description": "Para el cronjob de expiración de reservas"
+            },
+            {
+              "name": "idx_tickets_payment_intent",
+              "columns": ["payment_intent_id"],
+              "unique": true,
+              "where": "payment_intent_id IS NOT NULL"
+            }
+          ],
+          "rls_policies": [
+            {
+              "name": "tickets_select_all",
+              "operation": "SELECT",
+              "using": "true",
+              "description": "Todos pueden ver los números y sus estados"
+            },
+            {
+              "name": "tickets_update_admin",
+              "operation": "UPDATE",
+              "using": "auth.jwt() ->> 'role' = 'admin'",
+              "description": "Solo admin puede actualizar directamente"
+            }
+          ],
+          "triggers": [
+            {
+              "name": "set_updated_at",
+              "event": "BEFORE UPDATE",
+              "function": "moddatetime(updated_at)",
+              "description": "Auto-actualiza updated_at"
+            }
+          ]
+        },
+        "draws": {
+          "description": "Registro de sorteos — vinculados al SuperEnalotto",
+          "columns": {
+            "id": {
+              "type": "UUID",
+              "default": "gen_random_uuid()",
+              "primary_key": true
+            },
+            "draw_date": {
+              "type": "DATE",
+              "nullable": false,
+              "unique": true,
+              "description": "Fecha de la extracción del SuperEnalotto"
+            },
+            "superenalotto_numbers": {
+              "type": "INTEGER[]",
+              "nullable": true,
+              "description": "Array de los 6 números extraídos"
+            },
+            "jolly_number": {
+              "type": "INTEGER",
+              "nullable": true,
+              "description": "Número Jolly extraído"
+            },
+            "superstar_number": {
+              "type": "INTEGER",
+              "nullable": true,
+              "description": "Número SuperStar"
+            },
+            "winning_ticket_number": {
+              "type": "INTEGER",
+              "nullable": true,
+              "check": "winning_ticket_number >= 1 AND winning_ticket_number <= 100",
+              "description": "Número ganador calculado (primer_numero % 100 + 1)"
+            },
+            "calculation_method": {
+              "type": "TEXT",
+              "default": "'first_number_mod_100_plus_1'",
+              "description": "Método de cálculo documentado para transparencia"
+            },
+            "status": {
+              "type": "TEXT",
+              "default": "'pending'",
+              "check": "status IN ('pending', 'drawn', 'winner_announced', 'completed')",
+              "description": "Estado del sorteo"
+            },
+            "verification_url": {
+              "type": "TEXT",
+              "nullable": true,
+              "description": "URL oficial para verificar el resultado"
+            },
+            "created_by": {
+              "type": "UUID",
+              "references": "auth.users(id)",
+              "description": "Admin que registró el resultado"
+            },
+            "created_at": {
+              "type": "TIMESTAMPTZ",
+              "default": "NOW()"
+            }
+          },
+          "rls_policies": [
+            {
+              "name": "draws_select_all",
+              "operation": "SELECT",
+              "using": "true",
+              "description": "Todos pueden ver los sorteos para verificar"
+            },
+            {
+              "name": "draws_insert_admin",
+              "operation": "INSERT",
+              "with_check": "auth.jwt() ->> 'role' = 'admin'",
+              "description": "Solo admin puede registrar sorteos"
+            }
+          ]
+        },
+        "raffle_config": {
+          "description": "Configuración de la rifa — single row",
+          "columns": {
+            "id": {
+              "type": "UUID",
+              "default": "gen_random_uuid()",
+              "primary_key": true
+            },
+            "title": {
+              "type": "TEXT",
+              "nullable": false,
+              "description": "Título de la rifa"
+            },
+            "description": {
+              "type": "TEXT",
+              "nullable": true,
+              "description": "Descripción del premio"
+            },
+            "price_per_ticket": {
+              "type": "NUMERIC(10,2)",
+              "default": 25.00,
+              "description": "Precio por número en EUR"
+            },
+            "total_numbers": {
+              "type": "INTEGER",
+              "default": 100,
+              "description": "Cantidad total de números"
+            },
+            "draw_date": {
+              "type": "DATE",
+              "nullable": true,
+              "description": "Fecha programada del sorteo"
+            },
+            "prize_description": {
+              "type": "TEXT",
+              "nullable": true,
+              "description": "Descripción detallada del premio"
+            },
+            "prize_image_url": {
+              "type": "TEXT",
+              "nullable": true,
+              "description": "URL de la imagen del premio"
+            },
+            "organizer_name": {
+              "type": "TEXT",
+              "nullable": false,
+              "description": "Nombre del organizador"
+            },
+            "organizer_email": {
+              "type": "TEXT",
+              "nullable": false,
+              "description": "Email del organizador"
+            },
+            "reservation_timeout_minutes": {
+              "type": "INTEGER",
+              "default": 15,
+              "description": "Minutos antes de liberar una reserva sin pago"
+            },
+            "is_active": {
+              "type": "BOOLEAN",
+              "default": true,
+              "description": "Si la rifa está activa para compras"
+            },
+            "created_at": {
+              "type": "TIMESTAMPTZ",
+              "default": "NOW()"
+            }
+          },
+          "rls_policies": [
+            {
+              "name": "config_select_all",
+              "operation": "SELECT",
+              "using": "true"
+            },
+            {
+              "name": "config_update_admin",
+              "operation": "UPDATE",
+              "using": "auth.jwt() ->> 'role' = 'admin'"
+            }
+          ]
+        },
+        "gdpr_consents": {
+          "description": "Registro de consentimientos RGPD — audit log",
+          "columns": {
+            "id": {
+              "type": "UUID",
+              "default": "gen_random_uuid()",
+              "primary_key": true
+            },
+            "user_identifier": {
+              "type": "TEXT",
+              "nullable": false,
+              "description": "Email o UUID hasheado del usuario"
+            },
+            "consent_type": {
+              "type": "TEXT",
+              "check": "consent_type IN ('privacy_policy', 'terms', 'marketing', 'cookies')",
+              "description": "Tipo de consentimiento"
+            },
+            "granted": {
+              "type": "BOOLEAN",
+              "nullable": false
+            },
+            "ip_hash": {
+              "type": "TEXT",
+              "nullable": true,
+              "description": "Hash SHA256 de la IP (no IP cruda — GDPR)"
+            },
+            "user_agent": {
+              "type": "TEXT",
+              "nullable": true
+            },
+            "granted_at": {
+              "type": "TIMESTAMPTZ",
+              "default": "NOW()"
+            }
+          }
+        }
+      },
+      "functions": {
+        "reserve_number": {
+          "description": "RPC atómico para reservar un número — previene doble compra",
+          "parameters": [
+            {"name": "p_number", "type": "INTEGER"},
+            {"name": "p_user_id", "type": "UUID"},
+            {"name": "p_user_name", "type": "TEXT"},
+            {"name": "p_user_email", "type": "TEXT"}
+          ],
+          "returns": "BOOLEAN",
+          "language": "plpgsql",
+          "security": "DEFINER",
+          "logic": "UPDATE tickets SET status='reserved', reserved_by=p_user_id, buyer_name=p_user_name, buyer_email=p_user_email, reserved_at=NOW(), version=version+1 WHERE number=p_number AND status='available'; RETURN ROW_COUNT > 0;"
+        },
+        "confirm_payment": {
+          "description": "RPC atómico para confirmar pago de un número reservado",
+          "parameters": [
+            {"name": "p_number", "type": "INTEGER"},
+            {"name": "p_payment_intent_id", "type": "TEXT"},
+            {"name": "p_payment_provider", "type": "TEXT"},
+            {"name": "p_amount", "type": "NUMERIC"}
+          ],
+          "returns": "BOOLEAN",
+          "language": "plpgsql",
+          "security": "DEFINER",
+          "logic": "UPDATE tickets SET status='sold', payment_intent_id=p_payment_intent_id, payment_provider=p_payment_provider, amount_paid=p_amount, paid_at=NOW(), version=version+1 WHERE number=p_number AND status='reserved'; RETURN ROW_COUNT > 0;"
+        },
+        "release_expired_reservations": {
+          "description": "Libera reservas que excedieron el timeout",
+          "parameters": [],
+          "returns": "INTEGER",
+          "language": "plpgsql",
+          "security": "DEFINER",
+          "logic": "UPDATE tickets SET status='available', reserved_by=NULL, buyer_name=NULL, buyer_email=NULL, reserved_at=NULL, version=version+1 WHERE status='reserved' AND reserved_at < NOW() - INTERVAL '15 minutes'; RETURN ROW_COUNT;"
+        }
+      },
+      "seed_data": {
+        "tickets": "INSERT INTO tickets (number, status) SELECT generate_series(1, 100), 'available';",
+        "raffle_config": "INSERT INTO raffle_config (title, price_per_ticket, total_numbers, organizer_name, organizer_email) VALUES ('Gran Rifa 2026', 25.00, 100, 'Organizador', 'org@example.com');"
+      }
+    }
+  }
+}

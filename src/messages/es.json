@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "title": "RifaOnline — Elige tu número de la suerte",
+    "description": "100 números, 1 gran premio. Sorteo transparente vinculado al SuperEnalotto italiano. Compra tu número desde 25€."
+  },
+  "header": {
+    "home": "Inicio",
+    "rules": "Reglas",
+    "buy": "Comprar"
+  },
+  "hero": {
+    "title": "Elige tu número de la suerte",
+    "subtitle": "100 números, 1 gran premio. Sorteo transparente vinculado al SuperEnalotto italiano.",
+    "cta": "Ver números disponibles",
+    "subtext": "Desde 25€ · Resultado público y verificable · Pago seguro"
+  },
+  "grid": {
+    "available": "Disponible",
+    "reserved": "Reservado",
+    "sold": "Vendido",
+    "winner": "¡GANADOR!",
+    "instruction": "Selecciona un número verde para comprarlo",
+    "counter": "{count} de 100 números disponibles",
+    "legend": "Leyenda"
+  },
+  "howItWorks": {
+    "title": "¿Cómo funciona?",
+    "step1Title": "Elige tu número",
+    "step1Desc": "Selecciona uno de los 100 números disponibles en la grilla",
+    "step2Title": "Paga seguro",
+    "step2Desc": "Con tarjeta de crédito (Stripe) o PayPal",
+    "step3Title": "Espera el sorteo",
+    "step3Desc": "Vinculado al SuperEnalotto italiano — resultado público y verificable"
+  },
+  "prize": {
+    "title": "El Premio",
+    "drawDate": "Fecha del sorteo",
+    "tbd": "Por definir"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "back": "Volver",
+    "yourDetails": "Tus datos",
+    "fullName": "Nombre completo",
+    "email": "Email",
+    "emailHint": "Este email recibirá la confirmación de compra y la notificación si ganas",
+    "choosePayment": "Elige cómo pagar",
+    "card": "Tarjeta",
+    "buyNumber": "Comprar número #{number} por 25€",
+    "consent": "Acepto las reglas de la rifa y la política de privacidad",
+    "secure": "Pago 100% seguro. Nunca almacenamos datos de tu tarjeta.",
+    "processing": "Procesando..."
+  },
+  "success": {
+    "title": "¡Número #{number} asegurado!",
+    "subtitle": "Revisa tu email para la confirmación.",
+    "backToGrid": "Ver todos los números"
+  },
+  "cancel": {
+    "title": "Pago cancelado",
+    "subtitle": "Tu número no fue comprado. Puedes intentarlo de nuevo.",
+    "retry": "Intentar de nuevo"
+  },
+  "error": {
+    "numberTaken": "¡Ops! Alguien compró el número #{number} justo antes que tú. Elige otro número.",
+    "generic": "Ha ocurrido un error. Inténtalo de nuevo.",
+    "invalidData": "Los datos introducidos no son válidos."
+  },
+  "rules": {
+    "title": "¿Cómo funciona el sorteo?",
+    "intro": "Nuestro sistema garantiza un sorteo 100% transparente y verificable. No dependemos de algoritmos ocultos ni generadores aleatorios propios. El resultado se determina a partir de la Lotería Nacional de Italia (SuperEnalotto), un sorteo oficial, público y televisiado.",
+    "step1": "Se venden 100 números del 1 al 100, cada uno a 25€",
+    "step2": "Se establece una fecha de sorteo que coincide con una extracción del SuperEnalotto",
+    "step3": "El SuperEnalotto extrae 6 números + 1 Jolly, televisiados en directo y publicados oficialmente en sisal.it",
+    "step4": "Tomamos el primer número extraído y aplicamos la fórmula:",
+    "formula": "Número Ganador = (Primer Número % 100) + 1",
+    "example1": "Ejemplo: Si el primer número es 73 → Ganador = (73 % 100) + 1 = 74",
+    "example2": "Ejemplo: Si el primer número es 150 → Ganador = (150 % 100) + 1 = 51",
+    "fallback": "Si el número resultante no fue comprado, usamos el siguiente número de la extracción",
+    "verification": "El resultado se muestra públicamente en la plataforma junto con el link oficial del SuperEnalotto",
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "q1": "¿Puede el organizador manipular el resultado?",
+      "a1": "No. El resultado depende exclusivamente del SuperEnalotto, una lotería gubernamental italiana supervisada por la ADM (Agenzia delle Dogane e dei Monopoli).",
+      "q2": "¿Dónde puedo verificar el resultado?",
+      "a2": "En el sitio oficial: sisal.it/superenalotto o en la app 'My Lotteries'.",
+      "q3": "¿Qué pasa si el número ganador no fue comprado?",
+      "a3": "Se usa el siguiente número de la extracción aplicando la misma fórmula hasta encontrar un número vendido."
+    }
+  },
+  "footer": {
+    "disclaimer": "Este sitio es una plataforma tecnológica para la gestión de rifas. Es responsabilidad del organizador cumplir con las leyes de juego aplicables en su jurisdicción. Los pagos son procesados de forma segura por Stripe y PayPal; nunca almacenamos datos de tarjeta.",
+    "rules": "Reglas",
+    "privacy": "Privacidad",
+    "terms": "Términos"
+  },
+  "admin": {
+    "title": "Panel de administración",
+    "dashboard": "Dashboard",
+    "sold": "Vendidos",
+    "available": "Disponibles",
+    "revenue": "Recaudación",
+    "draw": "Sorteo",
+    "drawDate": "Fecha del sorteo",
+    "seNumbers": "Números del SuperEnalotto",
+    "jolly": "Jolly",
+    "calculateWinner": "Calcular ganador",
+    "tickets": "Tickets",
+    "export": "Exportar CSV",
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión"
+  }
+}

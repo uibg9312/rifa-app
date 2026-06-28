@@ -1,0 +1,343 @@
+/* ============================================================
+   DESIGN SYSTEM — RifaOnline
+   Generado por Constructor | 2026-04-21
+   ============================================================ */
+
+/* ── 1. COLOR PALETTE ─────────────────────────────────────────
+   
+   Filosofía: "Fortuna Elegante"
+   
+   El dorado transmite premio, exclusividad y recompensa.
+   El azul profundo evoca confianza, seguridad financiera y seriedad.
+   El verde esmeralda es el color universal de "disponible" / "comprar".
+   El rojo coral señala urgencia y "vendido" sin ser agresivo.
+   
+   Psicología:
+   - Dorado → Aspiración, lujo accesible, premio
+   - Azul noche → Confianza, estabilidad, profesionalismo
+   - Esmeralda → Acción positiva, disponibilidad, go
+   - Coral → Atención, ocupado, urgencia suave
+   ─────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Primarios ── */
+  --color-primary:          hsl(225, 45%, 18%);     /* Azul noche profundo */
+  --color-primary-light:    hsl(225, 40%, 28%);     /* Azul noche claro */
+  --color-primary-surface:  hsl(225, 50%, 12%);     /* Fondo oscuro base */
+  
+  /* ── Acento / Dorado ── */
+  --color-accent:           hsl(43, 85%, 55%);      /* Dorado fortuna */
+  --color-accent-light:     hsl(43, 90%, 65%);      /* Dorado highlight */
+  --color-accent-glow:      hsla(43, 85%, 55%, 0.3); /* Glow sutil dorado */
+  
+  /* ── Estados funcionales ── */
+  --color-available:        hsl(152, 60%, 45%);     /* Esmeralda — disponible */
+  --color-available-hover:  hsl(152, 65%, 38%);     /* Esmeralda hover */
+  --color-sold:             hsl(0, 65%, 55%);       /* Coral — vendido */
+  --color-sold-muted:       hsl(0, 30%, 35%);       /* Coral muted */
+  --color-reserved:         hsl(35, 80%, 55%);      /* Ámbar — reservado/pendiente pago */
+  --color-winner:           hsl(43, 95%, 58%);      /* Dorado brillante — ganador */
+  
+  /* ── Neutros ── */
+  --color-bg:               hsl(225, 50%, 8%);      /* Fondo principal (oscuro rico) */
+  --color-bg-elevated:      hsl(225, 45%, 12%);     /* Cards, modales */
+  --color-bg-glass:         hsla(225, 50%, 15%, 0.6); /* Glassmorphism */
+  --color-border:           hsla(225, 30%, 40%, 0.3);  /* Bordes sutiles */
+  --color-border-focus:     var(--color-accent);
+  
+  /* ── Texto ── */
+  --color-text:             hsl(0, 0%, 95%);        /* Texto principal */
+  --color-text-secondary:   hsl(225, 15%, 65%);     /* Texto secundario */
+  --color-text-muted:       hsl(225, 10%, 45%);     /* Texto desactivado */
+  --color-text-on-accent:   hsl(225, 50%, 10%);     /* Texto sobre dorado */
+  
+  /* ── 2. TIPOGRAFÍA ──────────────────────────────────────── */
+  /* Google Fonts: Inter (cuerpo) + Outfit (títulos) */
+  --font-display:    'Outfit', system-ui, -apple-system, sans-serif;
+  --font-body:       'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:       'JetBrains Mono', 'Fira Code', monospace;
+  
+  /* Escala tipográfica (Major Third 1.25) */
+  --text-xs:    0.75rem;    /* 12px */
+  --text-sm:    0.875rem;   /* 14px */
+  --text-base:  1rem;       /* 16px */
+  --text-lg:    1.125rem;   /* 18px */
+  --text-xl:    1.25rem;    /* 20px */
+  --text-2xl:   1.563rem;   /* 25px */
+  --text-3xl:   1.953rem;   /* 31px */
+  --text-4xl:   2.441rem;   /* 39px */
+  --text-5xl:   3.052rem;   /* 49px */
+  --text-hero:  4rem;       /* 64px */
+  
+  /* Pesos */
+  --font-regular:   400;
+  --font-medium:    500;
+  --font-semibold:  600;
+  --font-bold:      700;
+  --font-black:     900;
+  
+  /* Line heights */
+  --leading-tight:   1.15;
+  --leading-snug:    1.3;
+  --leading-normal:  1.6;
+  --leading-relaxed: 1.75;
+  
+  /* ── 3. SPACING (8px base grid) ─────────────────────────── */
+  --space-1:   0.25rem;   /* 4px */
+  --space-2:   0.5rem;    /* 8px */
+  --space-3:   0.75rem;   /* 12px */
+  --space-4:   1rem;      /* 16px */
+  --space-5:   1.25rem;   /* 20px */
+  --space-6:   1.5rem;    /* 24px */
+  --space-8:   2rem;      /* 32px */
+  --space-10:  2.5rem;    /* 40px */
+  --space-12:  3rem;      /* 48px */
+  --space-16:  4rem;      /* 64px */
+  --space-20:  5rem;      /* 80px */
+  --space-24:  6rem;      /* 96px */
+  
+  /* ── 4. BREAKPOINTS ─────────────────────────────────────── */
+  /* Mobile-first: These are min-width values */
+  --bp-sm:   480px;
+  --bp-md:   768px;
+  --bp-lg:   1024px;
+  --bp-xl:   1440px;
+  
+  /* ── 5. RADII ───────────────────────────────────────────── */
+  --radius-sm:    6px;
+  --radius-md:    10px;
+  --radius-lg:    16px;
+  --radius-xl:    24px;
+  --radius-full:  9999px;
+  
+  /* ── 6. SHADOWS ─────────────────────────────────────────── */
+  --shadow-sm:    0 1px 3px hsla(225, 50%, 5%, 0.4);
+  --shadow-md:    0 4px 12px hsla(225, 50%, 5%, 0.5);
+  --shadow-lg:    0 8px 30px hsla(225, 50%, 5%, 0.6);
+  --shadow-glow:  0 0 20px var(--color-accent-glow);
+  --shadow-number: 0 2px 8px hsla(225, 50%, 5%, 0.3);
+  --shadow-number-hover: 0 4px 16px hsla(43, 85%, 55%, 0.2);
+  
+  /* ── 7. TRANSITIONS ─────────────────────────────────────── */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  --duration-fast:    150ms;
+  --duration-normal:  250ms;
+  --duration-slow:    400ms;
+  --duration-slower:  600ms;
+  
+  /* ── 8. Z-INDEX SCALE ───────────────────────────────────── */
+  --z-base:      1;
+  --z-dropdown:  100;
+  --z-sticky:    200;
+  --z-overlay:   300;
+  --z-modal:     400;
+  --z-toast:     500;
+}
+
+/* ── GLOBAL RESET & BASE ──────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-regular);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  min-height: 100dvh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-tight);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-smooth);
+}
+
+a:hover {
+  color: var(--color-accent-light);
+}
+
+/* ── UTILITY CLASSES ──────────────────────────────────────── */
+
+.glass {
+  background: var(--color-bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+}
+
+.glow-accent {
+  box-shadow: var(--shadow-glow);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-8);
+  }
+}
+
+/* ── NUMBER GRID TOKENS ───────────────────────────────────── */
+
+.number-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-weight: var(--font-bold);
+  font-size: var(--text-xl);
+  cursor: pointer;
+  transition: 
+    transform var(--duration-normal) var(--ease-bounce),
+    box-shadow var(--duration-normal) var(--ease-smooth),
+    background-color var(--duration-fast) var(--ease-smooth);
+  border: 2px solid transparent;
+  /* GPU Acceleration — force composited layer */
+  will-change: transform, box-shadow;
+  transform: translateZ(0);
+  contain: layout style;
+}
+
+.number-cell--available {
+  background-color: var(--color-available);
+  color: var(--color-text);
+  box-shadow: var(--shadow-number);
+}
+
+.number-cell--available:hover {
+  background-color: var(--color-available-hover);
+  transform: scale(1.08);
+  box-shadow: var(--shadow-number-hover);
+}
+
+.number-cell--sold {
+  background-color: var(--color-sold-muted);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.number-cell--reserved {
+  background-color: var(--color-reserved);
+  color: var(--color-text-on-accent);
+  cursor: wait;
+  animation: pulse-reserved 2s var(--ease-smooth) infinite;
+}
+
+.number-cell--winner {
+  background-color: var(--color-winner);
+  color: var(--color-text-on-accent);
+  border-color: var(--color-accent-light);
+  box-shadow: var(--shadow-glow);
+  animation: glow-winner 1.5s var(--ease-smooth) infinite alternate;
+}
+
+/* ── ANIMATIONS ───────────────────────────────────────────── */
+
+@keyframes pulse-reserved {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+@keyframes glow-winner {
+  from { box-shadow: 0 0 10px var(--color-accent-glow); }
+  to { box-shadow: 0 0 30px var(--color-accent-glow), 0 0 60px hsla(43, 85%, 55%, 0.15); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── BUTTON TOKENS ────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  font-family: var(--font-display);
+  font-weight: var(--font-semibold);
+  font-size: var(--text-base);
+  cursor: pointer;
+  border: none;
+  transition: 
+    transform var(--duration-fast) var(--ease-bounce),
+    box-shadow var(--duration-normal) var(--ease-smooth),
+    background-color var(--duration-fast) var(--ease-smooth);
+  /* GPU Acceleration — force composited layer */
+  will-change: transform, box-shadow;
+  transform: translateZ(0);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+  color: var(--color-text-on-accent);
+}
+
+.btn--primary:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+}
+
+.btn--secondary:hover {
+  background: hsla(43, 85%, 55%, 0.1);
+}
+
+.btn--lg {
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--text-lg);
+}

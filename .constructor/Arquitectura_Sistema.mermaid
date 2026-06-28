@@ -1,0 +1,87 @@
+%% ============================================================
+%% ARQUITECTURA DEL SISTEMA — RifaOnline
+%% Generado por Constructor | 2026-04-21
+%% ============================================================
+
+graph TB
+    subgraph USERS["🌍 Usuarios (Multi-País)"]
+        U1["📱 Mobile Browser"]
+        U2["💻 Desktop Browser"]
+        U3["📲 Tablet Browser"]
+    end
+
+    subgraph VERCEL["☁️ Vercel (Hosting + Edge)"]
+        EDGE["Edge Middleware<br/>Rate Limiting<br/>i18n Detection"]
+        NEXTJS["Next.js 15 App Router<br/>SSR + ISR + Server Actions"]
+        
+        subgraph PAGES["📄 Páginas"]
+            LANDING["/ Landing<br/>Grid de Números"]
+            CHECKOUT["/ Checkout<br/>Flujo de Compra"]
+            RULES["/ Rules<br/>Reglas del Sorteo"]
+            ADMIN["/ Admin<br/>Panel Administración"]
+        end
+        
+        subgraph API["🔌 API Routes"]
+            WH_STRIPE["/api/webhooks/stripe"]
+            WH_PAYPAL["/api/webhooks/paypal"]
+            API_RAFFLE["/api/raffle/*"]
+        end
+    end
+
+    subgraph SUPABASE["🟢 Supabase (EU Region)"]
+        AUTH["🔐 Supabase Auth<br/>Email + OAuth"]
+        DB["🗄️ PostgreSQL<br/>tickets, users, draws<br/>RLS + RPCs"]
+        RT["⚡ Realtime<br/>Suscripción a cambios"]
+    end
+
+    subgraph PAYMENTS["💳 Pasarelas de Pago"]
+        STRIPE["Stripe Checkout<br/>Elements + Webhooks"]
+        PAYPAL["PayPal Buttons<br/>Orders API + Webhooks"]
+    end
+
+    subgraph EXTERNAL["🌐 Servicios Externos"]
+        RESEND["📧 Resend<br/>Email Notifications"]
+        SUPERENALOTTO["🎰 SuperEnalotto<br/>sisal.it<br/>Resultados Oficiales"]
+    end
+
+    %% Conexiones de Usuario
+    U1 & U2 & U3 --> EDGE
+    EDGE --> NEXTJS
+    NEXTJS --> PAGES
+    NEXTJS --> API
+
+    %% Conexiones Frontend → Backend
+    LANDING -->|"Realtime Subscribe"| RT
+    CHECKOUT -->|"Server Action: reserveNumber()"| DB
+    CHECKOUT -->|"Redirect"| STRIPE
+    CHECKOUT -->|"Inline Buttons"| PAYPAL
+    ADMIN -->|"Auth Check"| AUTH
+    ADMIN -->|"Ingresar resultado"| API_RAFFLE
+
+    %% Webhooks
+    STRIPE -->|"checkout.session.completed"| WH_STRIPE
+    PAYPAL -->|"CHECKOUT.ORDER.APPROVED"| WH_PAYPAL
+    WH_STRIPE -->|"Confirmar pago"| DB
+    WH_PAYPAL -->|"Confirmar pago"| DB
+
+    %% Backend → Servicios
+    API_RAFFLE -->|"Calcular ganador"| DB
+    API_RAFFLE -->|"Enviar notificación"| RESEND
+    ADMIN -->|"Verificar resultado"| SUPERENALOTTO
+
+    %% Realtime broadcast
+    DB -->|"INSERT/UPDATE trigger"| RT
+    RT -->|"Broadcast cambios"| LANDING
+
+    %% Estilos
+    classDef users fill:#1a1a2e,stroke:#e6b422,color:#f5f5f5
+    classDef vercel fill:#0d1117,stroke:#00d4ff,color:#f5f5f5
+    classDef supabase fill:#1a472a,stroke:#3ecf8e,color:#f5f5f5
+    classDef payments fill:#2d1b4e,stroke:#6772e5,color:#f5f5f5
+    classDef external fill:#1a1a2e,stroke:#888,color:#ccc
+
+    class U1,U2,U3 users
+    class EDGE,NEXTJS,LANDING,CHECKOUT,RULES,ADMIN,WH_STRIPE,WH_PAYPAL,API_RAFFLE vercel
+    class AUTH,DB,RT supabase
+    class STRIPE,PAYPAL payments
+    class RESEND,SUPERENALOTTO external
